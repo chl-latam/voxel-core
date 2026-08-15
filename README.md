@@ -5,6 +5,25 @@ packing results. It translates Voxel's self-contained JSON response into
 Three.js objects without depending on React, Atlas, catalogs, stores, or a
 backend connection.
 
+## Installation
+
+Install a tagged release directly from GitHub:
+
+```bash
+npm install github:chl-latam/voxel-core#v0.1.0 three
+```
+
+Or declare it with its package name:
+
+```json
+{
+  "dependencies": {
+    "@fithub/voxel-core": "github:chl-latam/voxel-core#v0.1.0",
+    "three": "^0.180.0"
+  }
+}
+```
+
 ## Why “Voxel”?
 
 A voxel is the basic unit of three-dimensional space. The name reflects the
@@ -27,3 +46,7 @@ The source packing result is never mutated.
 npm install
 npm run check
 ```
+
+## License
+
+MIT © Fithub
