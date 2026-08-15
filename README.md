@@ -1,6 +1,6 @@
 # Voxel Core
 
-`@fithub/voxel-core` is the framework-agnostic visualization layer for Voxel
+`@procura/voxel-core` is the framework-agnostic visualization layer for Voxel
 packing results. It translates Voxel's self-contained JSON response into
 Three.js objects without depending on React, Atlas, catalogs, stores, or a
 backend connection.
@@ -18,7 +18,7 @@ Or declare it with its package name:
 ```json
 {
   "dependencies": {
-    "@fithub/voxel-core": "github:chl-latam/voxel-core#v0.1.0",
+    "@procura/voxel-core": "github:chl-latam/voxel-core#v0.1.0",
     "three": "^0.180.0"
   }
 }
@@ -49,4 +49,4 @@ npm run check
 
 ## License
 
-MIT © Fithub
+MIT © CHL Group
