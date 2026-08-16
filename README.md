@@ -10,7 +10,7 @@ backend connection.
 Install a tagged release directly from GitHub:
 
 ```bash
-npm install github:chl-latam/voxel-core#v0.1.0 three
+npm install github:chl-latam/voxel-core#v0.2.0 three
 ```
 
 Or declare it with its package name:
@@ -18,7 +18,7 @@ Or declare it with its package name:
 ```json
 {
   "dependencies": {
-    "@procura/voxel-core": "github:chl-latam/voxel-core#v0.1.0",
+    "@procura/voxel-core": "github:chl-latam/voxel-core#v0.2.0",
     "three": "^0.180.0"
   }
 }
@@ -39,6 +39,19 @@ product's work with volume, position, orientation, and spatial arrangements.
 Voxel uses X for width, Y for depth, and Z for height. Three.js uses Y as its
 vertical axis, so Voxel Core performs the visual mapping `(x, y, z) → (x, z, y)`.
 The source packing result is never mutated.
+
+Items render with slightly translucent faces and individual edge outlines by
+default, making adjacent units and stacked products easier to distinguish. The
+appearance can be customized without changing packing geometry:
+
+```ts
+createPackingGroup(box, {
+  itemOpacity: 0.86,
+  showItemEdges: true,
+  itemEdgeColor: "#1f2937",
+  itemEdgeOpacity: 0.55,
+});
+```
 
 ## Development
 

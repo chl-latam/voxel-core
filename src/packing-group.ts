@@ -16,6 +16,10 @@ export interface PackingGroupOptions {
   showContainer?: boolean;
   containerColor?: string;
   itemColor?: (itemId: string) => string;
+  itemOpacity?: number;
+  showItemEdges?: boolean;
+  itemEdgeColor?: string;
+  itemEdgeOpacity?: number;
 }
 
 export function createPackingGroup(
@@ -56,9 +60,15 @@ function createItem(placement: Placement, options: PackingGroupOptions): Mesh {
   const color =
     options.itemColor?.(placement.item_id) ??
     `#${colorForItem(placement.item_id).getHexString()}`;
+  const geometry = new BoxGeometry(size.x, size.y, size.z);
+  const opacity = clampOpacity(options.itemOpacity ?? 0.86);
   const item = new Mesh(
-    new BoxGeometry(size.x, size.y, size.z),
-    new MeshStandardMaterial({ color }),
+    geometry,
+    new MeshStandardMaterial({
+      color,
+      opacity,
+      transparent: opacity < 1,
+    }),
   );
   item.name = `voxel-item-${placement.item_id}-${placement.instance}`;
   item.position.set(
@@ -71,6 +81,33 @@ function createItem(placement: Placement, options: PackingGroupOptions): Mesh {
     itemId: placement.item_id,
     instance: placement.instance,
     orientation: placement.orientation,
+    baseOpacity: opacity,
   };
+
+  if (options.showItemEdges !== false) {
+    const edgeOpacity = clampOpacity(options.itemEdgeOpacity ?? 0.55);
+    const edges = new LineSegments(
+      new EdgesGeometry(geometry),
+      new LineBasicMaterial({
+        color: options.itemEdgeColor ?? "#1f2937",
+        opacity: edgeOpacity,
+        transparent: edgeOpacity < 1,
+      }),
+    );
+    edges.name = `voxel-item-edges-${placement.item_id}-${placement.instance}`;
+    edges.renderOrder = 1;
+    edges.userData = {
+      role: "item-edge",
+      itemId: placement.item_id,
+      instance: placement.instance,
+      baseOpacity: edgeOpacity,
+    };
+    item.add(edges);
+  }
+
   return item;
+}
+
+function clampOpacity(value: number): number {
+  return Math.min(1, Math.max(0, value));
 }

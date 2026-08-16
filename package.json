@@ -1,6 +1,6 @@
 {
   "name": "@procura/voxel-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic Three.js visualizer for Voxel packing results",
   "type": "module",
   "license": "MIT",
